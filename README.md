@@ -104,6 +104,7 @@ TeamoRouter prices are from its [models page](https://teamorouter.com/models?utm
 
 ## Related guides
 
+- [Which AI APIs accept crypto? TeamoRouter, OpenRouter, NanoGPT, Venice, PayPerQ and LLMwithCrypto compared](https://teamorouter.com/blogs/llm-api-crypto-payment-compared?utm_source=github&utm_medium=readme&utm_campaign=openrouter-usdt): coins, crypto fees, account requirement, minimum top-up and refunds, with a source link for every fact
 - [teamo-lab/pay-openai-api-with-crypto](https://github.com/teamo-lab/pay-openai-api-with-crypto): OpenAI API and Codex without a card
 - [teamo-lab/claude-api-usdt](https://github.com/teamo-lab/claude-api-usdt): Claude API with USDT
 - [teamo-lab/pagar-claude-con-usdt](https://github.com/teamo-lab/pagar-claude-con-usdt): guía en español
