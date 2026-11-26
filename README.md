@@ -7,6 +7,19 @@ OpenRouter accepts crypto, but only **USDC**. If your stablecoins are **USDT**, 
 - **A. Swap USDT to USDC and buy OpenRouter credits.**
 - **B. Pay a gateway that takes USDT directly**, such as [TeamoRouter](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt), and point your SDK or Claude Code at it.
 
+## Which LLM API gateways accept USDT? (checked 2026-11-26)
+
+| Gateway | Takes USDT | Crypto accepted | Claude and GPT |
+|---|---|---|---|
+| [TeamoRouter](https://teamorouter.com/pay-with-crypto?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt) | Yes | USDT (TRC20, BEP20, ERC20), USDC (ERC20, BEP20, Base), ETH | Yes, plus Gemini, DeepSeek, GLM, Kimi, Qwen |
+| [NanoGPT](https://nano-gpt.com/faq) | Yes | 29 options incl. USDT, USDC, Bitcoin, Monero, Nano | Yes |
+| [LLMwithCrypto](https://llmwithcrypto.com/compare/llm-api-crypto-payment/) | Yes | BTC, USDT, USDC, ETH, SOL, LTC | No (open models only) |
+| [OpenRouter](https://openrouter.ai/docs/faq) | No | USDC via Coinbase checkout | Yes |
+| [Venice](https://docs.venice.ai/overview/pricing) | No | USDC (x402 per-request payments) | Check its model list |
+| [PayPerQ](https://ppq.ai/faq) | No | Bitcoin, Monero, Litecoin, Liquid Bitcoin | GPT yes; check its list for Claude |
+
+Each row is taken from the provider's own page. Fees, minimums and refund rules for all six: [Which AI APIs accept crypto? Claude and GPT APIs paid in USDT, compared](https://teamorouter.com/blogs/llm-api-crypto-payment-compared?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt).
+
 ## What OpenRouter accepts
 
 From OpenRouter's FAQ (checked 2026-10-22):
