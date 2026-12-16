@@ -121,6 +121,7 @@ TeamoRouter prices are from its [models page](https://teamorouter.com/models?utm
 - [teamo-lab/pay-openai-api-with-crypto](https://github.com/teamo-lab/pay-openai-api-with-crypto): OpenAI API and Codex without a card
 - [teamo-lab/claude-api-usdt](https://github.com/teamo-lab/claude-api-usdt): Claude API with USDT
 - [teamo-lab/pagar-claude-con-usdt](https://github.com/teamo-lab/pagar-claude-con-usdt): guía en español
+- [teamo-lab/claude-code-codex-russia](https://github.com/teamo-lab/claude-code-codex-russia): Claude Code, Codex CLI (native Responses API) and Gemini 4 in Russia with ruble payment (SBP / SberPay / T-Bank / YooMoney)
 
 Corrections welcome. Open an issue if something here is out of date.
 - [teamo-lab/new-llm-api-releases](https://github.com/teamo-lab/new-llm-api-releases): new model IDs, official prices and code examples on launch day
