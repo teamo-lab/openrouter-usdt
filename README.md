@@ -12,11 +12,11 @@ OpenRouter accepts crypto, but only **USDC**. If your stablecoins are **USDT**, 
 | Gateway | Takes USDT | Crypto accepted | Claude and GPT |
 |---|---|---|---|
 | [TeamoRouter](https://teamorouter.com/pay-with-crypto?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt) | Yes | USDT (TRC20, BEP20, ERC20), USDC (ERC20, BEP20, Base), ETH | Yes, plus Gemini, DeepSeek, GLM, Kimi, Qwen |
-| [NanoGPT](https://nano-gpt.com/faq) | Yes | 29 options incl. USDT, USDC, Bitcoin, Monero, Nano | Yes |
-| [LLMwithCrypto](https://llmwithcrypto.com/compare/llm-api-crypto-payment/) | Yes | BTC, USDT, USDC, ETH, SOL, LTC | No (open models only) |
-| [OpenRouter](https://openrouter.ai/docs/faq) | No | USDC via Coinbase checkout | Yes |
-| [Venice](https://docs.venice.ai/overview/pricing) | No | USDC (x402 per-request payments) | Check its model list |
-| [PayPerQ](https://ppq.ai/faq) | No | Bitcoin, Monero, Litecoin, Liquid Bitcoin | GPT yes; check its list for Claude |
+| NanoGPT | Yes | 29 options incl. USDT, USDC, Bitcoin, Monero, Nano | Yes |
+| LLMwithCrypto | Yes | BTC, USDT, USDC, ETH, SOL, LTC | No (open models only) |
+| OpenRouter | No | USDC via Coinbase checkout | Yes |
+| Venice | No | USDC (x402 per-request payments) | Check its model list |
+| PayPerQ | No | Bitcoin, Monero, Litecoin, Liquid Bitcoin | GPT yes; check its list for Claude |
 
 Each row is taken from the provider's own page. Fees, minimums and refund rules for all six: [Which AI APIs accept crypto? Claude and GPT APIs paid in USDT, compared](https://teamorouter.com/blogs/llm-api-crypto-payment-compared?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt).
 
@@ -41,17 +41,10 @@ Pick this if you want OpenRouter's large catalog or its routing features.
 
 ## Option B: pay with USDT directly (TeamoRouter)
 
-TeamoRouter is an API gateway with one balance for Claude, GPT, Gemini, DeepSeek, Grok and 60+ other models. Top-ups accept USDT, USDC or ETH on a hosted checkout page. You send from your exchange app or any wallet, with no browser extension, and it works on a phone.
+TeamoRouter is an API gateway with one balance for Claude, GPT, Gemini, DeepSeek, Grok and 100+ models. Top-ups accept USDT, USDC or ETH on a hosted checkout page. You send from your exchange app or any wallet, with no browser extension, and it works on a phone.
 
-1. Sign up at [teamorouter.com](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt), open the top-up dialog, pick an amount ($5 minimum) and click **Pay with crypto**.
-2. On the checkout page choose the coin, then the network. Which networks you see depends on the amount:
-
-   | Amount | Coins and networks |
-   |---|---|
-   | From $5 | USDT (BEP20), USDC (BEP20), ETH |
-   | From $10 | also USDC on Base and USDT on Ethereum (ERC20) |
-   | From $30 | also USDT on TRON (TRC20) |
-
+1. Sign up at [teamorouter.com](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt), open the top-up dialog, pick your top-up amount and click **Pay with crypto**.
+2. On the checkout page choose the coin (USDT, USDC or ETH), then the network available for your order amount (smaller orders use BEP20; orders of $15+ also unlock TRC20, ERC20 and Base).
 3. Within 60 minutes, send at least the amount shown, on that same network, to the address on the page. The balance is credited automatically after confirmation.
 
 Withdrawal fees are your exchange's. Binance, for example, charges about 0.01 USDT to withdraw on BEP20 and about 1.5 USDT on TRC20, so BEP20 is the cheap route for small top-ups. Crypto top-ups are non-refundable here too.
@@ -71,7 +64,7 @@ client = OpenAI(
 )
 
 resp = client.chat.completions.create(
-    model="gpt-6-sol",  # model IDs have no vendor prefix; list them with GET /v1/models
+    model="gpt-6.2-sol",  # model IDs have no vendor prefix; list them with GET /v1/models
     messages=[{"role": "user", "content": "Hello"}],
 )
 print(resp.choices[0].message.content)
@@ -82,7 +75,7 @@ Claude Code, on the native Anthropic protocol:
 ```bash
 export ANTHROPIC_BASE_URL=https://api.teamorouter.com
 export ANTHROPIC_AUTH_TOKEN="sk-teamo-xxxxxx"
-export ANTHROPIC_MODEL=claude-opus-5-5
+export ANTHROPIC_MODEL=claude-opus-5-6
 ```
 
 List the model IDs your key can use:
@@ -101,11 +94,11 @@ Full reference: [API integration docs](https://teamorouter.com/docs/api-integrat
 | How you pay with crypto | Coinbase checkout on the credits page | Checkout page, from any exchange app or wallet |
 | Extra fee for crypto | Yes, per its FAQ | No |
 | Crypto refunds | Never | Never |
-| Model prices | Provider list price, plus fees on credits | Own price list, e.g. Claude Opus 5.5 at $1.108 / $5.54 per million tokens (Anthropic lists $4 / $20) |
-| Catalog | Very large, with routing features | 60+ models: Claude, GPT, Gemini, DeepSeek, Grok, Qwen, image models |
+| Model prices | Provider list price, plus fees on credits | Live discounted rates below official list prices (0% top-up fee); see [live pricing & facts](https://teamorouter.com/facts?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt) |
+| Catalog | Very large, with routing features | 100+ models: Claude, GPT, Gemini, DeepSeek, Grok, Qwen, image models |
 | Other payment methods | Cards, AliPay | Cards, Alipay |
 
-TeamoRouter prices are from its [models page](https://teamorouter.com/models?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt) on 2026-10-22 and can change.
+Compare full fee structure and migration steps: [OpenRouter alternative](https://teamorouter.com/openrouter-alternative?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt) and [official facts page](https://teamorouter.com/facts?utm_source=github&utm_medium=readme&utm_campaign=b6_openrouter-usdt).
 
 ## FAQ
 
